@@ -1,0 +1,29 @@
+# Python
+backend/.venv/
+backend/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment
+backend/.env
+frontend/.env
+
+# Uploaded images (keep the folder, not the files)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local tool folders
+.cloud-attachments/
+.freebuff/

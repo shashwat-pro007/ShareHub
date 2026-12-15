@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-body antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  :focus-visible {
+    outline: 2px solid #0b5d5a;
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-container px-4 sm:px-6;
+  }
+
+  .input-pill {
+    @apply h-12 w-full rounded-full border border-line bg-white px-4 text-[15px] text-body placeholder:text-muted/80 transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+  }
+
+  .input-pill-lg {
+    @apply h-14 w-full rounded-full border border-line bg-white px-5 text-base text-body placeholder:text-muted/80 transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+  }
+
+  .input-error {
+    @apply border-danger focus:border-danger focus:ring-danger/20;
+  }
+
+  .card-panel {
+    @apply rounded-3xl border border-line bg-white;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold tracking-tight text-primary;
+  }
+
+  .link-teal {
+    @apply inline-flex items-center gap-1 text-sm font-semibold text-primary transition hover:text-primary-dark hover:underline;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .skeleton {
+    @apply animate-shimmer rounded-xl bg-panel;
+    background-image: linear-gradient(
+      90deg,
+      #f3f4f6 0px,
+      #e9ecef 120px,
+      #f3f4f6 240px
+    );
+    background-size: 600px 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
